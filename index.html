@@ -387,7 +387,7 @@ async function iniciar(h){
   const podeReal=CFG.clientId&&CFG.tenantId&&window.msal&&!/claude|claudeusercontent|anthropic/.test(location.hostname);
   try{
     if(podeReal){
-      msal=new window.msal.PublicClientApplication({auth:{clientId:CFG.clientId,authority:"https://login.microsoftonline.com/"+CFG.tenantId,redirectUri:location.origin+location.pathname},cache:{cacheLocation:"localStorage"}});
+      msal=new window.msal.PublicClientApplication({auth:{clientId:CFG.clientId,authority:"https://login.microsoftonline.com/"+CFG.tenantId,redirectUri:"https://daranha78.github.io/Gestao-Clientes/"},cache:{cacheLocation:"localStorage"}});
       await msal.initialize();const r=await msal.handleRedirectPromise();
       conta=r?.account||msal.getAllAccounts()[0];
       if(!conta){$("modo").textContent="Entrando…";await msal.loginRedirect({scopes:CFG.escopos});return}
