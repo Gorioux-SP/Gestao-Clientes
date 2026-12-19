@@ -480,12 +480,14 @@ $("fSit").addEventListener("change",desenhaLista);
 $("btnNovo").addEventListener("click",()=>abrir(null));
 $("lista").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)abrir(b.dataset.id)});
 $("form").addEventListener("change",e=>{const el=e.target,k=el.dataset.k;if(!k)return;
+  if(C[k].ty==="data"){rasc[k]=el.value;$("aviso").textContent=mudancas().length?mudancas().length+" alteração(ões) não gravada(s)":"Nada alterado";salvaHot();return}
   if(C[k].ty==="multi")rasc[k]=[...document.querySelectorAll(`[data-k="${k}"]:checked`)].map(x=>x.value);
   else if(C[k].ty==="cnpj"){rasc[k]=fmtCNPJ(el.value)}
   else if(C[k].ty==="bool")rasc[k]=el.value==="1";
   else rasc[k]=el.value;
   desenhaForm();salvaHot()});
-$("form").addEventListener("input",e=>{const el=e.target,k=el.dataset.k;if(!k||!["txt","cnpj","area","num","dia"].includes(C[k].ty))return;rasc[k]=el.value;$("aviso").textContent=mudancas().length?mudancas().length+" alteração(ões) não gravada(s)":"Nada alterado";salvaHot()});
+$("form").addEventListener("focusout",e=>{const k=e.target.dataset?.k;if(k&&C[k]?.ty==="data"&&!e.relatedTarget?.matches?.(`[data-k="${k}"]`))setTimeout(desenhaForm,0)});
+$("form").addEventListener("input",e=>{const el=e.target,k=el.dataset.k;if(!k||!["txt","cnpj","area","num","dia","data"].includes(C[k].ty))return;rasc[k]=el.value;$("aviso").textContent=mudancas().length?mudancas().length+" alteração(ões) não gravada(s)":"Nada alterado";salvaHot()});
 $("form").addEventListener("click",e=>{const lk=e.target.closest("button.lk,button[data-x]");if(lk){if(lk.dataset.x)return exportarRel(lk.dataset.x);if(lk.dataset.id)return abrir(lk.dataset.id);$("fSit").value="ativos";$("fDep").value=lk.dataset.dep;opcoesFiltro();$("fPes").value=lk.dataset.pes;$("filtros").open=true;desenhaLista();if(innerWidth<=860)$("lista").scrollIntoView({behavior:"smooth"});return}if(e.target.id==="btnGravar")revisar();if(e.target.id==="btnDesc"){rasc=sel?structuredClone(orig):{};if(!sel){sel=undefined}mostrarErros=false;desenhaForm();salvaHot()}});
 $("dlgN").addEventListener("click",()=>$("dlg").close());
 $("dlgS").addEventListener("click",confirmar);
